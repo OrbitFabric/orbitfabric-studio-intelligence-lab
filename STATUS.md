@@ -8,10 +8,12 @@ Updated 2026-12-07. Research lane governed by [Architecture Lab #203 activation]
 | LAB-01 | PASS, multi-source synthetic corpus |
 | LAB-02 | PASS, deterministic baselines |
 | LAB-03 | Research PASS; HMM NOT PROMOTED |
-| LAB-04 | IN PROGRESS, question ranking |
+| LAB-04 | Initial comparison PASS; MiniLM exploratory improvement; NOT PROMOTED |
 | LAB-05 | NOT STARTED |
 | LAB-06 | NOT STARTED |
 
-Latest completed checkpoint: [LAB-03](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/tree/a7ede9daa569e406c60cfb807b7ad51cc2f10764), [CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47802644757). Weighted History remains the experimental intent reference. No product integration authorized.
+Latest experimental checkpoint: [LAB-04](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/tree/a426b68ca27e56117ab683a0c72f036401160578), [contract CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47803636357), [neural CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47803636282), [result summary](docs/lab04-results.md).
 
-Next: compare deterministic and local pretrained neural ranking of admitted questions. See docs/question-ranking-protocol-v0.1.md. Update this status at gate transitions; detailed evidence stays in this repository.
+Weighted History remains the experimental intent reference. MiniLM is an exploratory ranking candidate, not qualified for Studio. No product integration authorized. No candidate generation, live Studio intent input, confidence abstention or native UI qualification established.
+
+Next: bounded Scope planning with deterministic candidate materialization/validation and a separate ranking experiment. Carry forward question abstention and independent evaluation as explicit research debts. Update this status at gate transitions; detailed evidence stays in this repository.
