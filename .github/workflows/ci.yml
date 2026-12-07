@@ -35,3 +35,7 @@ jobs:
           name: lab02-evidence-py312
           path: artifacts/lab02-*
           if-no-files-found: error
+      - name: Select LAB-03 models on development only
+        env:
+          PYTHONPATH: src
+        run: python -m orbitfabric_intelligence.probabilistic_benchmark --selection-only --output artifacts/lab03-selection.json
