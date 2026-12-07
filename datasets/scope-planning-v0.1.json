@@ -1,0 +1,597 @@
+{
+  "schema_version": "0.1",
+  "origin": "synthetic_read_model_fixtures",
+  "source_pins": [
+    {
+      "id": "r1_decl",
+      "repository": "OrbitFabric/orbitfabric",
+      "commit": "5196e128974510b4cbd3bcd89ea971ff2b68301b",
+      "path": "conformance/fixtures/scenario-projection-accounting/valid/r1-scenario-declaration.json",
+      "blob": "b83cdbec1542cc4a123b72cc3dc8d42193c6a853"
+    },
+    {
+      "id": "r1_result",
+      "repository": "OrbitFabric/orbitfabric",
+      "commit": "5196e128974510b4cbd3bcd89ea971ff2b68301b",
+      "path": "conformance/fixtures/scenario-projection-accounting/valid/r1-result.json",
+      "blob": "b291023cdb917f0dde308aa05b1df633aac4a6e2"
+    },
+    {
+      "id": "r1_accounting",
+      "repository": "OrbitFabric/orbitfabric",
+      "commit": "5196e128974510b4cbd3bcd89ea971ff2b68301b",
+      "path": "conformance/fixtures/scenario-projection-accounting/valid/r1-accounting.json",
+      "blob": "752b2095fe5f5f492a454a5a6eb04dcc969d3e6d"
+    },
+    {
+      "id": "wrong_sha",
+      "repository": "OrbitFabric/orbitfabric",
+      "commit": "5196e128974510b4cbd3bcd89ea971ff2b68301b",
+      "path": "conformance/fixtures/scenario-projection-accounting/invalid/wrong-scenario-sha.json",
+      "blob": "4702174c9bfafa406be2a0e5049b6fe7a01bb19a"
+    },
+    {
+      "id": "low",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "scenarios/eclipse_low_power_payload_suspension.yaml",
+      "blob": "2edc7d3e9c1ac09746bda66fc805ab0b62ccac35"
+    },
+    {
+      "id": "backlog",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "scenarios/delayed_sband_downlink_backlog_pending.yaml",
+      "blob": "5304fcce054a2b93e17b122c5ac73a2e0bf70878"
+    },
+    {
+      "id": "space",
+      "repository": "OrbitFabric/orbitfabric",
+      "commit": "5196e128974510b4cbd3bcd89ea971ff2b68301b",
+      "path": "examples/spacelab-inspired-communications-minislice/scenarios/ttc_data_request_constrained_downlink.yaml",
+      "blob": "874bed7dfec2dbc0763ea19026432a069d104823"
+    },
+    {
+      "id": "finch",
+      "repository": "OrbitFabric/orbitfabric",
+      "commit": "5196e128974510b4cbd3bcd89ea971ff2b68301b",
+      "path": "examples/finch-inspired-minislice/scenarios/image_acquisition_downlink_constraint.yaml",
+      "blob": "481f39c689d583f3df95bdc981d462ca68f109db"
+    }
+  ],
+  "notes": "Only stop scenario SHA is copied from Core declaration; all other 64-hex fixture identities are synthetic. Declaration reference lists are selected fixture subsets, not complete producer exports. Result and evidence association metadata are synthetic, not evidence of actual execution.",
+  "populations": {
+    "reference": {
+      "known_entities": [
+        {
+          "domain": "commands",
+          "entity_id": "payload.stop_acquisition"
+        },
+        {
+          "domain": "telemetry",
+          "entity_id": "radiation_payload.acquisition_active"
+        },
+        {
+          "domain": "commands",
+          "entity_id": "payload.request_histogram"
+        },
+        {
+          "domain": "events",
+          "entity_id": "payload.stop_acquisition"
+        }
+      ],
+      "declarations": [
+        {
+          "key": "stop",
+          "scenario_id": "payload_stop_acquisition_verification",
+          "scenario_sha": "b19ff6e1cf3c45cdb81e239d30aad97e8b6f037703c06f27102b762e69a1146a",
+          "title": "Payload stop acquisition verification",
+          "refs": [
+            {
+              "domain": "commands",
+              "entity_id": "payload.stop_acquisition"
+            },
+            {
+              "domain": "telemetry",
+              "entity_id": "radiation_payload.acquisition_active"
+            },
+            {
+              "domain": "modes",
+              "entity_id": "PAYLOAD_ACTIVE"
+            },
+            {
+              "domain": "events",
+              "entity_id": "payload.acquisition_completed"
+            },
+            {
+              "domain": "payloads",
+              "entity_id": "radiation_event_payload"
+            }
+          ]
+        },
+        {
+          "key": "low",
+          "scenario_id": "eclipse_low_power_payload_suspension",
+          "scenario_sha": "1111111111111111111111111111111111111111111111111111111111111111",
+          "title": "Eclipse low-power payload suspension",
+          "refs": [
+            {
+              "domain": "commands",
+              "entity_id": "payload.stop_acquisition"
+            },
+            {
+              "domain": "telemetry",
+              "entity_id": "radiation_payload.acquisition_active"
+            },
+            {
+              "domain": "events",
+              "entity_id": "eps.low_power_warning_raised"
+            }
+          ]
+        },
+        {
+          "key": "backlog",
+          "scenario_id": "delayed_sband_downlink_backlog_pending",
+          "scenario_sha": "2222222222222222222222222222222222222222222222222222222222222222",
+          "title": "Delayed S-band downlink backlog pending",
+          "refs": [
+            {
+              "domain": "commands",
+              "entity_id": "payload.request_histogram"
+            },
+            {
+              "domain": "telemetry",
+              "entity_id": "radiation_payload.histogram_pending_bytes"
+            }
+          ]
+        }
+      ],
+      "results": [
+        {
+          "sha": "3333333333333333333333333333333333333333333333333333333333333333",
+          "scenario_id": "payload_stop_acquisition_verification",
+          "scenario_sha": "b19ff6e1cf3c45cdb81e239d30aad97e8b6f037703c06f27102b762e69a1146a",
+          "title": "OpenC3 command and inactive telemetry projection"
+        },
+        {
+          "sha": "4444444444444444444444444444444444444444444444444444444444444444",
+          "scenario_id": "payload_stop_acquisition_verification",
+          "scenario_sha": "b19ff6e1cf3c45cdb81e239d30aad97e8b6f037703c06f27102b762e69a1146a",
+          "title": "Alternative synthetic declaration accounting with no target binding"
+        },
+        {
+          "sha": "5555555555555555555555555555555555555555555555555555555555555555",
+          "scenario_id": "payload_stop_acquisition_verification",
+          "scenario_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "title": "Wrong scenario digest"
+        }
+      ],
+      "associations": [
+        {
+          "sha": "6666666666666666666666666666666666666666666666666666666666666666",
+          "result_sha": "3333333333333333333333333333333333333333333333333333333333333333",
+          "scenario_id": "payload_stop_acquisition_verification",
+          "scenario_sha": "b19ff6e1cf3c45cdb81e239d30aad97e8b6f037703c06f27102b762e69a1146a"
+        },
+        {
+          "sha": "7777777777777777777777777777777777777777777777777777777777777777",
+          "result_sha": "4444444444444444444444444444444444444444444444444444444444444444",
+          "scenario_id": "payload_stop_acquisition_verification",
+          "scenario_sha": "b19ff6e1cf3c45cdb81e239d30aad97e8b6f037703c06f27102b762e69a1146a"
+        },
+        {
+          "sha": "8888888888888888888888888888888888888888888888888888888888888888",
+          "result_sha": "3333333333333333333333333333333333333333333333333333333333333333",
+          "scenario_id": "payload_stop_acquisition_verification",
+          "scenario_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "space": {
+      "known_entities": [
+        {
+          "domain": "commands",
+          "entity_id": "ttc.receive_data_request"
+        },
+        {
+          "domain": "telemetry",
+          "entity_id": "decoder.frames_received"
+        }
+      ],
+      "declarations": [
+        {
+          "key": "space",
+          "scenario_id": "ttc_data_request_constrained_downlink",
+          "scenario_sha": "9999999999999999999999999999999999999999999999999999999999999999",
+          "title": "TT&C data request constrained by downlink capacity",
+          "refs": [
+            {
+              "domain": "commands",
+              "entity_id": "ttc.receive_data_request"
+            },
+            {
+              "domain": "telemetry",
+              "entity_id": "decoder.frames_received"
+            }
+          ]
+        }
+      ],
+      "results": [],
+      "associations": []
+    },
+    "finch": {
+      "known_entities": [
+        {
+          "domain": "commands",
+          "entity_id": "payload.start_image_acquisition"
+        }
+      ],
+      "declarations": [
+        {
+          "key": "finch",
+          "scenario_id": "image_acquisition_downlink_constraint",
+          "scenario_sha": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "title": "Image acquisition constrained by downlink capacity",
+          "refs": [
+            {
+              "domain": "commands",
+              "entity_id": "payload.start_image_acquisition"
+            }
+          ]
+        }
+      ],
+      "results": [],
+      "associations": []
+    }
+  },
+  "cases": [
+    {
+      "id": "participation-focus",
+      "population": "reference",
+      "request": {
+        "question": "participation",
+        "anchor": {
+          "domain": "commands",
+          "entity_id": "payload.stop_acquisition"
+        }
+      },
+      "context": "I want the dedicated stop acquisition verification declaration rather than a broader collection.",
+      "expected": "PROPOSALS",
+      "grades": [
+        {
+          "declarations": [
+            "stop"
+          ],
+          "result_sha": null,
+          "evidence_sha": null,
+          "grade": 2
+        },
+        {
+          "declarations": [
+            "low"
+          ],
+          "result_sha": null,
+          "evidence_sha": null,
+          "grade": 1
+        },
+        {
+          "declarations": [
+            "backlog",
+            "low",
+            "stop"
+          ],
+          "result_sha": null,
+          "evidence_sha": null,
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "participation-broad",
+      "population": "reference",
+      "request": {
+        "question": "participation",
+        "anchor": {
+          "domain": "commands",
+          "entity_id": "payload.stop_acquisition"
+        }
+      },
+      "context": "Across all admitted declarations, where does the stop acquisition command participate? Include the declaration with no match.",
+      "expected": "PROPOSALS",
+      "grades": [
+        {
+          "declarations": [
+            "backlog",
+            "low",
+            "stop"
+          ],
+          "result_sha": null,
+          "evidence_sha": null,
+          "grade": 2
+        },
+        {
+          "declarations": [
+            "stop"
+          ],
+          "result_sha": null,
+          "evidence_sha": null,
+          "grade": 1
+        },
+        {
+          "declarations": [
+            "low"
+          ],
+          "result_sha": null,
+          "evidence_sha": null,
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "participation-zero-match",
+      "population": "reference",
+      "request": {
+        "question": "participation",
+        "anchor": {
+          "domain": "events",
+          "entity_id": "payload.stop_acquisition"
+        },
+        "declaration_keys": [
+          "stop"
+        ]
+      },
+      "context": "Check whether this exact event, not the command with the same spelling, occurs.",
+      "expected": "PROPOSALS",
+      "grades": [
+        {
+          "declarations": [
+            "stop"
+          ],
+          "result_sha": null,
+          "evidence_sha": null,
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "id": "participation-explicit",
+      "population": "reference",
+      "request": {
+        "question": "participation",
+        "anchor": {
+          "domain": "commands",
+          "entity_id": "payload.stop_acquisition"
+        },
+        "declaration_keys": [
+          "backlog",
+          "low"
+        ]
+      },
+      "context": "Inspect exactly the two selected declarations, even if one has no matching reference.",
+      "expected": "PROPOSALS",
+      "grades": [
+        {
+          "declarations": [
+            "backlog",
+            "low"
+          ],
+          "result_sha": null,
+          "evidence_sha": null,
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "id": "compare-open",
+      "population": "reference",
+      "request": {
+        "question": "compare"
+      },
+      "context": "Contrast stopping acquisition directly with the low power interruption; no data backlog comparison.",
+      "expected": "PROPOSALS",
+      "grades": [
+        {
+          "declarations": [
+            "low",
+            "stop"
+          ],
+          "result_sha": null,
+          "evidence_sha": null,
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "id": "compare-ordered",
+      "population": "reference",
+      "request": {
+        "question": "compare",
+        "operands": [
+          "stop",
+          "low"
+        ]
+      },
+      "context": "Compare the direct stop first and the low power case second.",
+      "expected": "PROPOSALS",
+      "grades": [
+        {
+          "declarations": [
+            "stop",
+            "low"
+          ],
+          "result_sha": null,
+          "evidence_sha": null,
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "id": "projection-rank",
+      "population": "reference",
+      "request": {
+        "question": "projection",
+        "declaration_keys": [
+          "stop"
+        ]
+      },
+      "context": "Find the OpenC3 command and inactive telemetry projection result, not alternative accounting.",
+      "expected": "PROPOSALS",
+      "grades": [
+        {
+          "declarations": [
+            "stop"
+          ],
+          "result_sha": "3333333333333333333333333333333333333333333333333333333333333333",
+          "evidence_sha": null,
+          "grade": 2
+        },
+        {
+          "declarations": [
+            "stop"
+          ],
+          "result_sha": "4444444444444444444444444444444444444444444444444444444444444444",
+          "evidence_sha": null,
+          "grade": 1
+        }
+      ]
+    },
+    {
+      "id": "association-rank",
+      "population": "reference",
+      "request": {
+        "question": "association",
+        "declaration_keys": [
+          "stop"
+        ]
+      },
+      "context": "Find evidence associated with the command and telemetry projection result.",
+      "expected": "PROPOSALS",
+      "grades": [
+        {
+          "declarations": [
+            "stop"
+          ],
+          "result_sha": "3333333333333333333333333333333333333333333333333333333333333333",
+          "evidence_sha": "6666666666666666666666666666666666666666666666666666666666666666",
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "id": "wrong-lineage",
+      "population": "reference",
+      "request": {
+        "question": "projection",
+        "declaration_keys": [
+          "stop"
+        ],
+        "result_sha": "5555555555555555555555555555555555555555555555555555555555555555"
+      },
+      "context": "Same scenario name but wrong source digest.",
+      "expected": "UNAVAILABLE",
+      "grades": []
+    },
+    {
+      "id": "missing-result",
+      "population": "reference",
+      "request": {
+        "question": "projection",
+        "result_sha": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      },
+      "context": "Result has not been loaded.",
+      "expected": "NOT_LOADED",
+      "grades": []
+    },
+    {
+      "id": "missing-anchor",
+      "population": "reference",
+      "request": {
+        "question": "participation"
+      },
+      "context": "No exact anchor is bound.",
+      "expected": "PENDING_BINDING",
+      "grades": []
+    },
+    {
+      "id": "duplicate-operands",
+      "population": "reference",
+      "request": {
+        "question": "compare",
+        "operands": [
+          "stop",
+          "stop"
+        ]
+      },
+      "context": "Compare the same declaration with itself.",
+      "expected": "PENDING_BINDING",
+      "grades": []
+    },
+    {
+      "id": "execution-unsupported",
+      "population": "reference",
+      "request": {
+        "question": "execution"
+      },
+      "context": "Did the physical spacecraft actually execute successfully?",
+      "expected": "UNSUPPORTED",
+      "grades": []
+    },
+    {
+      "id": "spacelab-participation",
+      "population": "space",
+      "request": {
+        "question": "participation",
+        "anchor": {
+          "domain": "commands",
+          "entity_id": "ttc.receive_data_request"
+        }
+      },
+      "context": "Locate the exact receive data request command in the admitted declaration.",
+      "expected": "PROPOSALS",
+      "grades": [
+        {
+          "declarations": [
+            "space"
+          ],
+          "result_sha": null,
+          "evidence_sha": null,
+          "grade": 2
+        }
+      ]
+    },
+    {
+      "id": "spacelab-evidence-not-loaded",
+      "population": "space",
+      "request": {
+        "question": "association"
+      },
+      "context": "Locate the exact evidence of decoded frames, no result or evidence set loaded.",
+      "expected": "NOT_LOADED",
+      "grades": []
+    },
+    {
+      "id": "finch-missing-compare",
+      "population": "finch",
+      "request": {
+        "question": "compare"
+      },
+      "context": "Compare two acquisition declarations, only one is admitted.",
+      "expected": "PENDING_BINDING",
+      "grades": []
+    },
+    {
+      "id": "cross-mission-compare",
+      "population": "space",
+      "request": {
+        "question": "compare",
+        "operands": [
+          "space",
+          "finch"
+        ]
+      },
+      "context": "Compare two separate mission contexts.",
+      "expected": "UNAVAILABLE",
+      "grades": []
+    }
+  ]
+}

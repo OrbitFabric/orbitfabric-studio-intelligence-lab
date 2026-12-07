@@ -1,0 +1,35 @@
+name: LAB-05 Scope comparison
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/orbitfabric_intelligence/scope*'
+      - 'datasets/scope-planning-v0.1.json'
+      - '.github/workflows/lab05-scope.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install optional local inference dependencies
+        run: python -m pip install -r experiments/requirements-lab04.txt
+      - name: Acquire pinned public model
+        env:
+          PYTHONPATH: src
+        run: python experiments/acquire_lab04_model.py artifacts/model
+      - name: Compare structural, lexical and local neural ranking
+        env:
+          PYTHONPATH: src
+        run: python -m orbitfabric_intelligence.scope_benchmark --model-dir artifacts/model
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab05-scope-evidence
+          path: artifacts/lab05-report.json
+          if-no-files-found: error

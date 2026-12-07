@@ -34,3 +34,13 @@ Optional local neural backend (Python 3.12, CPU):
     PYTHONPATH=src python -m orbitfabric_intelligence.question_benchmark --model-dir artifacts/model
 
 The acquisition step requires network access. Inference uses only local ONNX and tokenizer files; no remote inference API. Output: artifacts/lab04-report.json. No model weights are committed. See docs/question-ranking-protocol-v0.1.md. Exact runtime dependency pins are top-level, not a fully locked transitive environment. 
+
+## LAB-05: bounded Scope planning
+
+    PYTHONPATH=src python -m orbitfabric_intelligence.scope_benchmark
+
+Optional neural comparison with the same local model already acquired for LAB-04:
+
+    PYTHONPATH=src python -m orbitfabric_intelligence.scope_benchmark --model-dir artifacts/model
+
+The report retains candidate identities, authority and coverage boundaries, readiness dispositions, relevance grades and per-case ranking. Competitive cases (more than one candidate) are reported separately from trivial single-candidate cases. See docs/scope-planning-protocol-v0.1.md. This is a synthetic laboratory read model, not native Studio or Core validation.

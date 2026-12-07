@@ -9,7 +9,7 @@ Updated 2026-12-07. Research lane governed by [Architecture Lab #203 activation]
 | LAB-02 | PASS, deterministic baselines |
 | LAB-03 | Research PASS; HMM NOT PROMOTED |
 | LAB-04 | Initial comparison PASS; MiniLM exploratory improvement; NOT PROMOTED |
-| LAB-05 | NOT STARTED |
+| LAB-05 | IN PROGRESS, bounded scope planning comparison |
 | LAB-06 | NOT STARTED |
 
 Latest experimental checkpoint: [LAB-04](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/tree/a426b68ca27e56117ab683a0c72f036401160578), [contract CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47803636357), [neural CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47803636282), [result summary](docs/lab04-results.md).
