@@ -20,3 +20,17 @@ See docs/benchmark-protocol-v0.1.md for the frozen selection and evaluation rule
     PYTHONPATH=src python -m orbitfabric_intelligence.monitor --report artifacts/lab03-report.json --output artifacts/lab03-monitor.html
 
 The frozen configuration is in benchmarks/lab03-frozen.json. The report compares all three estimators across development, validation and held-out traces. Open artifacts/lab03-monitor.html for replay. The HMM produces model posteriors conditional on its hypothesized parameters, not calibrated probabilities of actual engineer intent.
+
+## LAB-04: question ranking
+
+Baseline only (standard library):
+
+    PYTHONPATH=src python -m orbitfabric_intelligence.question_benchmark
+
+Optional local neural backend (Python 3.12, CPU):
+
+    python -m pip install -r experiments/requirements-lab04.txt
+    PYTHONPATH=src python experiments/acquire_lab04_model.py artifacts/model
+    PYTHONPATH=src python -m orbitfabric_intelligence.question_benchmark --model-dir artifacts/model
+
+The acquisition step requires network access. Inference uses only local ONNX and tokenizer files; no remote inference API. Output: artifacts/lab04-report.json. No model weights are committed. See docs/question-ranking-protocol-v0.1.md. Exact runtime dependency pins are top-level, not a fully locked transitive environment. 

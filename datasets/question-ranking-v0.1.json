@@ -461,7 +461,7 @@
         },
         {
           "id": "compare",
-          "state": "needs_binding"
+          "state": "unsupported"
         },
         {
           "id": "execution",

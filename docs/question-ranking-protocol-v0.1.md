@@ -4,7 +4,7 @@ Frozen before evaluating ranking. Separate dataset from LAB-03. Four supported t
 
 ## Boundaries
 
-Rank only caller-admitted question IDs. A needs_binding candidate is a suggestion, not an answer; preserve readiness in output. The execution question is unsupported by the pinned Studio model, even if it is the user's preferred question. Do not rank it or convert relevance into authorization. All cases contain the unsupported candidate as a negative control. When all admitted grades are zero, report the top recommendation as an irrelevant suggestion, not a successful answer. Automatic abstention policy is not yet selected. No label, split, source ID or case ID enters the ranker.
+Rank only caller-admitted question IDs. A needs_binding candidate is a suggestion, not an answer; preserve readiness in output. The execution question is unsupported by the pinned Studio model, even if it is the user's preferred question. Do not rank it or convert relevance into authorization. All cases contain the unsupported execution candidate as a negative control. The cross-mission OreSat/university comparison is also explicitly excluded because current Studio Compare is session-bounded. This correction was made before any ranking evaluation. When all admitted grades are zero, report the top recommendation as an irrelevant suggestion, not a successful answer. Automatic abstention policy is not yet selected. No label, split, source ID or case ID enters the ranker.
 
 ## Comparison
 

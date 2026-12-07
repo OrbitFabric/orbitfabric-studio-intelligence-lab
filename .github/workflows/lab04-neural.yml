@@ -1,0 +1,38 @@
+name: LAB-04 neural comparison
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/orbitfabric_intelligence/question*'
+      - 'src/orbitfabric_intelligence/neural_ranker.py'
+      - 'datasets/question-ranking-v0.1.json'
+      - 'experiments/acquire_lab04_model.py'
+      - 'experiments/requirements-lab04.txt'
+      - '.github/workflows/lab04-neural.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install optional local inference dependencies
+        run: python -m pip install -r experiments/requirements-lab04.txt
+      - name: Acquire pinned public model
+        env:
+          PYTHONPATH: src
+        run: python experiments/acquire_lab04_model.py artifacts/model
+      - name: Compare local scorers
+        env:
+          PYTHONPATH: src
+        run: python -m orbitfabric_intelligence.question_benchmark --model-dir artifacts/model
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab04-ranking-evidence
+          path: artifacts/lab04-report.json
+          if-no-files-found: error
