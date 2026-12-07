@@ -9,11 +9,11 @@ Updated 2026-12-07. Research lane governed by [Architecture Lab #203 activation]
 | LAB-02 | PASS, deterministic baselines |
 | LAB-03 | Research PASS; HMM NOT PROMOTED |
 | LAB-04 | Initial comparison PASS; MiniLM exploratory improvement; NOT PROMOTED |
-| LAB-05 | IN PROGRESS, bounded scope planning comparison |
+| LAB-05 | Research PASS; bounded Scope generation and ranking; neural advantage NOT DEMONSTRATED |
 | LAB-06 | NOT STARTED |
 
-Latest experimental checkpoint: [LAB-04](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/tree/a426b68ca27e56117ab683a0c72f036401160578), [contract CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47803636357), [neural CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47803636282), [result summary](docs/lab04-results.md).
+Latest experimental checkpoint: [LAB-05](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/tree/4f6186a883198ac83dc957d1a648c1ef6e807e07), [contract CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47807769362), [scope CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47807769185), [result summary](docs/lab05-results.md).
 
-Weighted History remains the experimental intent reference. MiniLM is an exploratory ranking candidate, not qualified for Studio. No product integration authorized. No candidate generation, live Studio intent input, confidence abstention or native UI qualification established.
+Weighted History remains the experimental intent reference. MiniLM is an exploratory question-ranking candidate, not qualified for Studio. BM25 is the simpler Scope ranking reference; no neural advantage over BM25 demonstrated in LAB-05. No product integration authorized.
 
-Next: bounded Scope planning with deterministic candidate materialization/validation and a separate ranking experiment. Carry forward question abstention and independent evaluation as explicit research debts. Update this status at gate transitions; detailed evidence stays in this repository.
+Next: LAB-06 integration dossier and explicit REGIA decision. Reconcile contract adapters and exact Studio read-model admission, implicit/explicit intent and question abstention, proposal acceptance and Return, offline fallback, observability, independent evaluation and computational budget. No native UI qualification or real-user validation established. Update this status at gate transitions; detailed evidence stays in this repository.
