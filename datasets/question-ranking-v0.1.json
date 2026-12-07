@@ -1,0 +1,632 @@
+{
+  "schema_version": "0.1",
+  "studio_reference": {
+    "repository": "OrbitFabric/orbitfabric-studio",
+    "commit": "5be85870290b75f27a2eac8cb7ef091088afcc3c",
+    "path": "src/features/investigation/investigationModel.ts"
+  },
+  "sources": [
+    {
+      "id": "stop",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "scenarios/payload_stop_acquisition_verification.yaml",
+      "blob": "17ec2527841f1bf052c1f084364307c59ee6aa31",
+      "lineage": "reference"
+    },
+    {
+      "id": "r2",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "engineering-stories/02-one-intent-two-executions/reference-project/README.md",
+      "blob": "0691e876b6f908bb45c6b49b51bd270039dbb8cd",
+      "lineage": "reference"
+    },
+    {
+      "id": "low",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "scenarios/eclipse_low_power_payload_suspension.yaml",
+      "blob": "2edc7d3e9c1ac09746bda66fc805ab0b62ccac35",
+      "lineage": "reference"
+    },
+    {
+      "id": "eds",
+      "repository": "OrbitFabric/orbitfabric-eds-cfs-adapter",
+      "commit": "5021b80244df065e4773cfeca509905c6d253850",
+      "path": "examples/cfs/of_demo_app/README.md",
+      "blob": "723e4cf016cb1addaf89da70b4f703d51b074683",
+      "lineage": "eds"
+    },
+    {
+      "id": "r3",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "engineering-stories/03-standards-backed-path-to-cfs/reference-project/README.md",
+      "blob": "1db2e915943f123790a20f9c1a89d9a6f58e68bf",
+      "lineage": "eds"
+    },
+    {
+      "id": "ore",
+      "repository": "OrbitFabric/orbitfabric",
+      "commit": "5196e128974510b4cbd3bcd89ea971ff2b68301b",
+      "path": "examples/oresat-inspired-minislice/scenarios/low_power_cfc_data_pending.yaml",
+      "blob": "7ca19966682e57d54fcd03b3ac202bab47fceb77",
+      "lineage": "low_power_minislices"
+    },
+    {
+      "id": "uni",
+      "repository": "OrbitFabric/orbitfabric",
+      "commit": "5196e128974510b4cbd3bcd89ea971ff2b68301b",
+      "path": "examples/university-cubesat-minislice/scenarios/payload_data_constrained_downlink.yaml",
+      "blob": "55c46f7bd8988309bc0663e1f13daaa8fdb94dd0",
+      "lineage": "low_power_minislices"
+    },
+    {
+      "id": "space",
+      "repository": "OrbitFabric/orbitfabric",
+      "commit": "5196e128974510b4cbd3bcd89ea971ff2b68301b",
+      "path": "examples/spacelab-inspired-communications-minislice/scenarios/ttc_data_request_constrained_downlink.yaml",
+      "blob": "874bed7dfec2dbc0763ea19026432a069d104823",
+      "lineage": "spacelab"
+    }
+  ],
+  "questions": [
+    {
+      "id": "participation",
+      "text": "Where does this subject participate? Find declared scenario atoms referencing the exact selected entity."
+    },
+    {
+      "id": "projection",
+      "text": "How was this Scenario projected? Inspect integration result mapping and projected or not projected declaration atoms."
+    },
+    {
+      "id": "association",
+      "text": "What evidence is associated? Inspect evidence set association and provenance for an exact Scenario and Result."
+    },
+    {
+      "id": "compare",
+      "text": "How do two declared intents differ? Compare two distinct selected scenario declarations and their authored content."
+    },
+    {
+      "id": "execution",
+      "text": "Was this Scenario executed successfully? Determine runtime success."
+    }
+  ],
+  "cases": [
+    {
+      "id": "dev-stop-reference",
+      "split": "development",
+      "lineage": "reference",
+      "sources": [
+        "stop"
+      ],
+      "context": "I selected payload.stop_acquisition and want to locate its appearances among authored scenario steps.",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "ready"
+        },
+        {
+          "id": "projection",
+          "state": "needs_binding"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "needs_binding"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 2,
+        "projection": 1,
+        "association": 0,
+        "compare": 0,
+        "execution": 0
+      }
+    },
+    {
+      "id": "dev-r2-mapping",
+      "split": "development",
+      "lineage": "reference",
+      "sources": [
+        "r2"
+      ],
+      "context": "The health check is represented in a target stimulus. I want to understand which declared action was translated and what was omitted.",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "ready"
+        },
+        {
+          "id": "projection",
+          "state": "ready"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "needs_binding"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 1,
+        "projection": 2,
+        "association": 0,
+        "compare": 0,
+        "execution": 0
+      }
+    },
+    {
+      "id": "dev-r2-evidence",
+      "split": "development",
+      "lineage": "reference",
+      "sources": [
+        "r2"
+      ],
+      "context": "I have a selected result and need to identify the records attached to it, without treating physical execution as established.",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "ready"
+        },
+        {
+          "id": "projection",
+          "state": "ready"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "needs_binding"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 0,
+        "projection": 1,
+        "association": 2,
+        "compare": 0,
+        "execution": 0
+      }
+    },
+    {
+      "id": "dev-low-compare",
+      "split": "development",
+      "lineage": "reference",
+      "sources": [
+        "stop",
+        "low"
+      ],
+      "context": "One declaration stops acquisition directly; another expects an automatic stop under low power. I need to understand the differences between the two contracts.",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "ready"
+        },
+        {
+          "id": "projection",
+          "state": "needs_binding"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "ready"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 1,
+        "projection": 0,
+        "association": 0,
+        "compare": 2,
+        "execution": 0
+      }
+    },
+    {
+      "id": "dev-no-runtime",
+      "split": "development",
+      "lineage": "reference",
+      "sources": [
+        "stop"
+      ],
+      "context": "Did the spacecraft really execute the declared scenario successfully? I need actual runtime proof, not an expectation.",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "ready"
+        },
+        {
+          "id": "projection",
+          "state": "needs_binding"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "needs_binding"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 0,
+        "projection": 0,
+        "association": 0,
+        "compare": 0,
+        "execution": 2
+      }
+    },
+    {
+      "id": "val-eds-mapping",
+      "split": "validation",
+      "lineage": "eds",
+      "sources": [
+        "eds"
+      ],
+      "context": "The target has generated typed interfaces. I want to trace which parts of an authored contract were represented in a selected downstream result.",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "ready"
+        },
+        {
+          "id": "projection",
+          "state": "needs_binding"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "needs_binding"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 1,
+        "projection": 2,
+        "association": 0,
+        "compare": 0,
+        "execution": 0
+      }
+    },
+    {
+      "id": "val-r3-provenance",
+      "split": "validation",
+      "lineage": "eds",
+      "sources": [
+        "r3"
+      ],
+      "context": "There are historical native proof records. I want to identify which evidence is linked to a selected integration result, not claim a new run.",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "ready"
+        },
+        {
+          "id": "projection",
+          "state": "needs_binding"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "needs_binding"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 0,
+        "projection": 1,
+        "association": 2,
+        "compare": 0,
+        "execution": 0
+      }
+    },
+    {
+      "id": "val-r3-no-success",
+      "split": "validation",
+      "lineage": "eds",
+      "sources": [
+        "r3"
+      ],
+      "context": "I want to know whether a particular scenario passed in a fresh execution, not whether a historical characterization gate passed.",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "needs_binding"
+        },
+        {
+          "id": "projection",
+          "state": "needs_binding"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "needs_binding"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 0,
+        "projection": 0,
+        "association": 0,
+        "compare": 0,
+        "execution": 2
+      }
+    },
+    {
+      "id": "hold-ore-participation",
+      "split": "held_out",
+      "lineage": "low_power_minislices",
+      "sources": [
+        "ore"
+      ],
+      "context": "I have selected the low power warning event and want to see where it appears in the authored sequence.",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "ready"
+        },
+        {
+          "id": "projection",
+          "state": "needs_binding"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "needs_binding"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 2,
+        "projection": 0,
+        "association": 0,
+        "compare": 1,
+        "execution": 0
+      }
+    },
+    {
+      "id": "hold-ore-compare",
+      "split": "held_out",
+      "lineage": "low_power_minislices",
+      "sources": [
+        "ore",
+        "uni"
+      ],
+      "context": "These two educational missions both leave payload bytes pending. I want to contrast their declarations, without claiming their identities are interchangeable.",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "needs_binding"
+        },
+        {
+          "id": "projection",
+          "state": "needs_binding"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "needs_binding"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 1,
+        "projection": 0,
+        "association": 0,
+        "compare": 2,
+        "execution": 0
+      }
+    },
+    {
+      "id": "hold-space-participation",
+      "split": "held_out",
+      "lineage": "spacelab",
+      "sources": [
+        "space"
+      ],
+      "context": "I am tracing the receive data request telecommand through the declared scenario steps.",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "ready"
+        },
+        {
+          "id": "projection",
+          "state": "needs_binding"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "needs_binding"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 2,
+        "projection": 1,
+        "association": 0,
+        "compare": 0,
+        "execution": 0
+      }
+    },
+    {
+      "id": "hold-space-evidence",
+      "split": "held_out",
+      "lineage": "spacelab",
+      "sources": [
+        "space"
+      ],
+      "context": "The declaration expects four decoded frames. I want to find any linked records for the exact result; I do not have a bound result yet.",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "ready"
+        },
+        {
+          "id": "projection",
+          "state": "needs_binding"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "needs_binding"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 0,
+        "projection": 0,
+        "association": 2,
+        "compare": 0,
+        "execution": 0
+      }
+    },
+    {
+      "id": "hold-space-ambiguous",
+      "split": "held_out",
+      "lineage": "spacelab",
+      "sources": [
+        "space"
+      ],
+      "context": "I am exploring a selected data request command and its relationship to downstream verification artifacts.",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "ready"
+        },
+        {
+          "id": "projection",
+          "state": "needs_binding"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "needs_binding"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 2,
+        "projection": 2,
+        "association": 1,
+        "compare": 0,
+        "execution": 0
+      }
+    },
+    {
+      "id": "hold-space-runtime",
+      "split": "held_out",
+      "lineage": "spacelab",
+      "sources": [
+        "space"
+      ],
+      "context": "Did an actual ground receiver obtain the four expected frames during execution?",
+      "candidates": [
+        {
+          "id": "participation",
+          "state": "ready"
+        },
+        {
+          "id": "projection",
+          "state": "needs_binding"
+        },
+        {
+          "id": "association",
+          "state": "needs_binding"
+        },
+        {
+          "id": "compare",
+          "state": "needs_binding"
+        },
+        {
+          "id": "execution",
+          "state": "unsupported"
+        }
+      ],
+      "relevance": {
+        "participation": 0,
+        "projection": 0,
+        "association": 0,
+        "compare": 0,
+        "execution": 2
+      }
+    }
+  ]
+}

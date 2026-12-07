@@ -12,6 +12,10 @@ The laboratory evaluates interchangeable deterministic and probabilistic strateg
 - Local inference first. No remote inference, telemetry collection or actual user interaction data in this initial laboratory.
 - Scores are not calibrated probabilities unless independently established.
 
+## Current status
+
+See [STATUS.md](STATUS.md) for the latest gate disposition and [Architecture Lab activation](https://github.com/OrbitFabric/OrbitFabric-Architecture-Lab/issues/203#issuecomment-7479498753) for the governance handoff.
+
 ## Governance
 
 The [Architecture Lab Product North Star](https://github.com/OrbitFabric/OrbitFabric-Architecture-Lab/blob/main/roadmap/studio/000-studio-product-north-star.md) and [Issue #203](https://github.com/OrbitFabric/OrbitFabric-Architecture-Lab/issues/203) govern the strategic direction. This repository does not supersede them. Validated results may be proposed for separate REGIA-authorized integration into [Studio](https://github.com/OrbitFabric/orbitfabric-studio).
