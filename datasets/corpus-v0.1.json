@@ -1,0 +1,1579 @@
+{
+  "schema_version": "0.1",
+  "intents": [
+    "system",
+    "operations",
+    "verification",
+    "integration",
+    "data_product"
+  ],
+  "sources": [
+    {
+      "id": "stop",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "scenarios/payload_stop_acquisition_verification.yaml",
+      "blob": "17ec2527841f1bf052c1f084364307c59ee6aa31",
+      "lineage": "reference",
+      "split": "development",
+      "authority": "scenario_declaration",
+      "note": "Stop command and declared outcomes"
+    },
+    {
+      "id": "low",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "scenarios/eclipse_low_power_payload_suspension.yaml",
+      "blob": "2edc7d3e9c1ac09746bda66fc805ab0b62ccac35",
+      "lineage": "reference",
+      "split": "development",
+      "authority": "scenario_declaration",
+      "note": "Low power and expected automatic dispatch"
+    },
+    {
+      "id": "fault",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "mission/faults.yaml",
+      "blob": "8c4b6fb27e1d275473423e646148303ca75d6fcb",
+      "lineage": "reference",
+      "split": "development",
+      "authority": "mission_declaration",
+      "note": "Fault predicates and recovery"
+    },
+    {
+      "id": "rules",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "mission/commandability.yaml",
+      "blob": "dc806a33d3966a69dda013883f47d5a27934cb96",
+      "lineage": "reference",
+      "split": "development",
+      "authority": "mission_declaration",
+      "note": "Commandability and autonomy"
+    },
+    {
+      "id": "backlog",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "scenarios/delayed_sband_downlink_backlog_pending.yaml",
+      "blob": "5304fcce054a2b93e17b122c5ac73a2e0bf70878",
+      "lineage": "reference",
+      "split": "development",
+      "authority": "scenario_declaration",
+      "note": "Data flow declaration and pending histogram"
+    },
+    {
+      "id": "r1",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "engineering-stories/01-one-contract-flight-ground/reference-project/README.md",
+      "blob": "889c41ea9031901a1e088b0b59ed155928b93141",
+      "lineage": "reference",
+      "split": "development",
+      "authority": "project_documentation",
+      "note": "Flight/ground projection and runtime proof documentation"
+    },
+    {
+      "id": "r2",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "engineering-stories/02-one-intent-two-executions/reference-project/README.md",
+      "blob": "0691e876b6f908bb45c6b49b51bd270039dbb8cd",
+      "lineage": "reference",
+      "split": "development",
+      "authority": "project_documentation",
+      "note": "Synthetic assessments and physical execution NOT RUN"
+    },
+    {
+      "id": "r2_accounting",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "engineering-stories/02-one-intent-two-executions/reference-project/artifacts/g1/scenario_projection_accounting.json",
+      "blob": "597fc45d253787295ee3cf4d1b643038571408d3",
+      "lineage": "reference",
+      "split": "development",
+      "authority": "retained_projection_record",
+      "note": "Projected versus not_projected atoms"
+    },
+    {
+      "id": "demo",
+      "repository": "OrbitFabric/orbitfabric",
+      "commit": "5196e128974510b4cbd3bcd89ea971ff2b68301b",
+      "path": "examples/demo-3u/scenarios/battery_low_during_payload.yaml",
+      "blob": "669dbad055b65ec7e935f3fd92de5fbf98b27e9f",
+      "lineage": "reference_demo_related",
+      "split": "development",
+      "authority": "scenario_declaration",
+      "note": "Synthetic low voltage scenario"
+    },
+    {
+      "id": "cosmos",
+      "repository": "OrbitFabric/orbitfabric-openc3-cosmos-adapter",
+      "commit": "abf7f2b305d9cda0d97d4c09535ba7ce93ac375e",
+      "path": "examples/01-scenario-verification-projection/scenario.yaml",
+      "blob": "ce3a636b00bcdfae608e8e06ee77ce524526153d",
+      "lineage": "reference_demo_related",
+      "split": "development",
+      "authority": "scenario_declaration",
+      "note": "Stop acquisition example"
+    },
+    {
+      "id": "fprime",
+      "repository": "OrbitFabric/orbitfabric-fprime-adapter",
+      "commit": "67b7fce285490f4834e8524785ae7e63b3dea51a",
+      "path": "examples/reference-contract-evolution/README.md",
+      "blob": "b3694c185502adfc0ed8ed62705c66926fe77f80",
+      "lineage": "reference_demo_related",
+      "split": "development",
+      "authority": "project_documentation",
+      "note": "Stable identities across two native layouts"
+    },
+    {
+      "id": "r3",
+      "repository": "OrbitFabric/orbitfabric-reference-mission",
+      "commit": "630a1438f2a52d173a00a8745750d1bb1b8df3fb",
+      "path": "engineering-stories/03-standards-backed-path-to-cfs/reference-project/README.md",
+      "blob": "1db2e915943f123790a20f9c1a89d9a6f58e68bf",
+      "lineage": "eds_cfs",
+      "split": "validation",
+      "authority": "project_documentation",
+      "note": "Historical positive and negative native proof index"
+    },
+    {
+      "id": "eds",
+      "repository": "OrbitFabric/orbitfabric-eds-cfs-adapter",
+      "commit": "5021b80244df065e4773cfeca509905c6d253850",
+      "path": "examples/cfs/of_demo_app/README.md",
+      "blob": "723e4cf016cb1addaf89da70b4f703d51b074683",
+      "lineage": "eds_cfs",
+      "split": "validation",
+      "authority": "project_documentation",
+      "note": "Generated interface, mission topic allocation, fixed application"
+    },
+    {
+      "id": "ping",
+      "repository": "OrbitFabric/orbitfabric-openobsw-opensvf-adapter",
+      "commit": "d6d9cdac7c8e9f37fee8336668b4c49b50e45151",
+      "path": "examples/reference/scenarios/ping-verification.yaml",
+      "blob": "d448cf91a9a392358a820d532a37985ff9ceb096",
+      "lineage": "opensvf_ping",
+      "split": "held_out",
+      "authority": "scenario_declaration",
+      "note": "Command and Core-side expected outcomes"
+    },
+    {
+      "id": "ping_projection",
+      "repository": "OrbitFabric/orbitfabric-openobsw-opensvf-adapter",
+      "commit": "d6d9cdac7c8e9f37fee8336668b4c49b50e45151",
+      "path": "examples/02-scenario-verification-projection/README.md",
+      "blob": "0170861200b59fee32350414824697f2875fa536",
+      "lineage": "opensvf_ping",
+      "split": "held_out",
+      "authority": "project_documentation",
+      "note": "Profile obligations versus Core expectations"
+    },
+    {
+      "id": "finch",
+      "repository": "OrbitFabric/orbitfabric",
+      "commit": "5196e128974510b4cbd3bcd89ea971ff2b68301b",
+      "path": "examples/finch-inspired-minislice/scenarios/image_acquisition_downlink_constraint.yaml",
+      "blob": "481f39c689d583f3df95bdc981d462ca68f109db",
+      "lineage": "finch",
+      "split": "held_out",
+      "authority": "scenario_declaration",
+      "note": "Image acquisition, compression and constrained contact"
+    },
+    {
+      "id": "safe",
+      "repository": "OrbitFabric/spacecraft-recovery-evidence-poc",
+      "commit": "5b56b1c99a623ac49966d93ccee8a7e5edff2a9f",
+      "path": "README.md",
+      "blob": "13e837e1d13bfde616751679d15c44ebb239f1e2",
+      "lineage": "safe_recovery",
+      "split": "reserved",
+      "authority": "project_documentation",
+      "note": "G0 accepted; G1 review candidate; no final A/B/C assessment claimed"
+    }
+  ],
+  "traces": [
+    {
+      "id": "dev-stop-system",
+      "lineage": "reference",
+      "split": "development",
+      "origin": "synthetic_expert_authored",
+      "goal": "Understand command applicability",
+      "tags": [
+        "stable",
+        "ambiguous_start"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "stop",
+          "target": "payload.stop_acquisition"
+        },
+        {
+          "sequence": 1,
+          "kind": "entity_inspected",
+          "source_id": "rules",
+          "target": "stop_payload_acquisition_rule"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "rules",
+          "target": "allowed_modes"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "rules",
+          "target": "expected_effects"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "system",
+            "operations",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "system",
+            "operations"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "system"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "system"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-stop-verification",
+      "lineage": "reference",
+      "split": "development",
+      "origin": "synthetic_expert_authored",
+      "goal": "Understand expected verification behavior",
+      "tags": [
+        "stable",
+        "ambiguous_start",
+        "shared_prefix"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "stop",
+          "target": "payload.stop_acquisition"
+        },
+        {
+          "sequence": 1,
+          "kind": "scenario_explored",
+          "source_id": "stop",
+          "target": "payload_stop_acquisition_verification"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "stop",
+          "target": "payload.acquisition_completed"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "stop",
+          "target": "scenario_status"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "system",
+            "operations",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "verification"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "verification"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-low-fdir",
+      "lineage": "reference",
+      "split": "development",
+      "origin": "synthetic_expert_authored",
+      "goal": "Trace warning and protective response",
+      "tags": [
+        "stable",
+        "shared_prefix"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "stop",
+          "target": "payload.stop_acquisition"
+        },
+        {
+          "sequence": 1,
+          "kind": "entity_inspected",
+          "source_id": "fault",
+          "target": "eps.low_battery_warning"
+        },
+        {
+          "sequence": 2,
+          "kind": "relationship_followed",
+          "source_id": "rules",
+          "target": "auto_stop_payload_on_low_power"
+        },
+        {
+          "sequence": 3,
+          "kind": "scenario_explored",
+          "source_id": "low",
+          "target": "eclipse_low_power_payload_suspension"
+        },
+        {
+          "sequence": 4,
+          "kind": "entity_inspected",
+          "source_id": "low",
+          "target": "dispatch: AUTO"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "system",
+            "operations",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "operations"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "operations"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "operations",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 4,
+          "acceptable_intents": [
+            "operations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-fdir-to-verification",
+      "lineage": "reference",
+      "split": "development",
+      "origin": "synthetic_expert_authored",
+      "goal": "Shift from autonomy to declared verification",
+      "tags": [
+        "switch",
+        "neutral_return"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "fault",
+          "target": "eps.low_battery_warning"
+        },
+        {
+          "sequence": 1,
+          "kind": "entity_inspected",
+          "source_id": "rules",
+          "target": "auto_stop_payload_on_low_power"
+        },
+        {
+          "sequence": 2,
+          "kind": "scenario_explored",
+          "source_id": "stop",
+          "target": "payload_stop_acquisition_verification"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "stop",
+          "target": "scenario_status"
+        },
+        {
+          "sequence": 4,
+          "kind": "investigation_returned",
+          "source_id": "rules",
+          "target": "auto_stop_payload_on_low_power"
+        },
+        {
+          "sequence": 5,
+          "kind": "entity_inspected",
+          "source_id": "fault",
+          "target": "eps.low_battery_warning"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "operations"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "operations"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "operations",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "verification"
+          ]
+        },
+        {
+          "sequence": 4,
+          "acceptable_intents": [
+            "operations",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 5,
+          "acceptable_intents": [
+            "operations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-data-backlog",
+      "lineage": "reference",
+      "split": "development",
+      "origin": "synthetic_expert_authored",
+      "goal": "Understand outstanding science data",
+      "tags": [
+        "stable",
+        "cross_surface"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "backlog",
+          "target": "radiation_histogram"
+        },
+        {
+          "sequence": 1,
+          "kind": "scenario_explored",
+          "source_id": "backlog",
+          "target": "delayed_sband_downlink_backlog_pending"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "backlog",
+          "target": "storage_intent_declared"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "backlog",
+          "target": "radiation_payload.histogram_pending_bytes"
+        },
+        {
+          "sequence": 4,
+          "kind": "entity_inspected",
+          "source_id": "backlog",
+          "target": "sband_radio.link_state"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "data_product",
+            "system"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "data_product",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "data_product"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "data_product"
+          ]
+        },
+        {
+          "sequence": 4,
+          "acceptable_intents": [
+            "data_product"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-r1-projection",
+      "lineage": "reference",
+      "split": "development",
+      "origin": "synthetic_expert_authored",
+      "goal": "Follow flight/ground identity",
+      "tags": [
+        "stable",
+        "cross_surface"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "r1",
+          "target": "payload.stop_acquisition"
+        },
+        {
+          "sequence": 1,
+          "kind": "entity_inspected",
+          "source_id": "r1",
+          "target": "F Prime adapter"
+        },
+        {
+          "sequence": 2,
+          "kind": "relationship_followed",
+          "source_id": "r1",
+          "target": "native F Prime Dictionary"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "r1",
+          "target": "OpenC3 COSMOS adapter"
+        },
+        {
+          "sequence": 4,
+          "kind": "entity_inspected",
+          "source_id": "r1",
+          "target": "generated verification procedure"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "integration",
+            "system",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 4,
+          "acceptable_intents": [
+            "integration",
+            "verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-r2-boundary",
+      "lineage": "reference",
+      "split": "development",
+      "origin": "synthetic_expert_authored",
+      "goal": "Separate projection from physical evidence",
+      "tags": [
+        "switch",
+        "missing_evidence"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "r2",
+          "target": "obc.request_health_check"
+        },
+        {
+          "sequence": 1,
+          "kind": "entity_inspected",
+          "source_id": "r2_accounting",
+          "target": "not_projected"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "r2_accounting",
+          "target": "mapping.r2.pwnsat.health-check.status"
+        },
+        {
+          "sequence": 3,
+          "kind": "evidence_inspected",
+          "source_id": "r2",
+          "target": "physical FlatSat execution = NOT RUN"
+        },
+        {
+          "sequence": 4,
+          "kind": "entity_inspected",
+          "source_id": "r2",
+          "target": "INCONCLUSIVE"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "system",
+            "integration",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "integration",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "verification"
+          ]
+        },
+        {
+          "sequence": 4,
+          "acceptable_intents": [
+            "verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-core-low",
+      "lineage": "reference_demo_related",
+      "split": "development",
+      "origin": "synthetic_expert_authored",
+      "goal": "Understand low voltage response",
+      "tags": [
+        "stable"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "scenario_explored",
+          "source_id": "demo",
+          "target": "battery_low_during_payload"
+        },
+        {
+          "sequence": 1,
+          "kind": "entity_inspected",
+          "source_id": "demo",
+          "target": "eps.battery.voltage"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "demo",
+          "target": "eps.battery_low"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "demo",
+          "target": "dispatch: AUTO"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "operations",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "operations"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "operations"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "operations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-cosmos",
+      "lineage": "reference_demo_related",
+      "split": "development",
+      "origin": "synthetic_expert_authored",
+      "goal": "Inspect command and expected telemetry",
+      "tags": [
+        "stable",
+        "shared_prefix"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "cosmos",
+          "target": "payload.stop_acquisition"
+        },
+        {
+          "sequence": 1,
+          "kind": "scenario_explored",
+          "source_id": "cosmos",
+          "target": "cosmos_product_example"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "cosmos",
+          "target": "payload.acquisition.active"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "cosmos",
+          "target": "expect_telemetry"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "system",
+            "operations",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "verification"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "verification"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-fprime-layout",
+      "lineage": "reference_demo_related",
+      "split": "development",
+      "origin": "synthetic_expert_authored",
+      "goal": "Compare native deployment without changing identity",
+      "tags": [
+        "stable",
+        "cross_surface"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "fprime",
+          "target": "payload.stop_acquisition"
+        },
+        {
+          "sequence": 1,
+          "kind": "entity_inspected",
+          "source_id": "fprime",
+          "target": "Profile A"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "fprime",
+          "target": "Profile B"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "fprime",
+          "target": "Reference.PayloadMonitor"
+        },
+        {
+          "sequence": 4,
+          "kind": "entity_inspected",
+          "source_id": "fprime",
+          "target": "payload.acquisition.active"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "system",
+            "integration"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 4,
+          "acceptable_intents": [
+            "integration",
+            "system"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "val-eds-allocation",
+      "lineage": "eds_cfs",
+      "split": "validation",
+      "origin": "synthetic_expert_authored",
+      "goal": "Understand generated interface and allocation ownership",
+      "tags": [
+        "stable",
+        "cross_surface"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "eds",
+          "target": "payload.enable"
+        },
+        {
+          "sequence": 1,
+          "kind": "entity_inspected",
+          "source_id": "eds",
+          "target": "OF_DEMO_PayloadEnableCmd_t"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "eds",
+          "target": "CFE_MISSION/OF_DEMO_CMD_TOPICID"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "eds",
+          "target": "EdsParam_CFE_MISSION_OF_DEMO_CMD_TOPICID"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "system",
+            "integration",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "integration"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "val-r3-negative",
+      "lineage": "eds_cfs",
+      "split": "validation",
+      "origin": "synthetic_expert_authored",
+      "goal": "Interpret evidence and negative proof",
+      "tags": [
+        "stable",
+        "negative_evidence"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "evidence_inspected",
+          "source_id": "r3",
+          "target": "First B10"
+        },
+        {
+          "sequence": 1,
+          "kind": "evidence_inspected",
+          "source_id": "r3",
+          "target": "Corrected B10"
+        },
+        {
+          "sequence": 2,
+          "kind": "evidence_inspected",
+          "source_id": "r3",
+          "target": "P3 characterization"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "r3",
+          "target": "CHARACTERIZATION"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "verification"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "verification"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "val-eds-switch",
+      "lineage": "eds_cfs",
+      "split": "validation",
+      "origin": "synthetic_expert_authored",
+      "goal": "Move from native binding to verification",
+      "tags": [
+        "switch"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "eds",
+          "target": "payload.enable"
+        },
+        {
+          "sequence": 1,
+          "kind": "entity_inspected",
+          "source_id": "eds",
+          "target": "OF_DEMO_PayloadEnableCmd_t"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "eds",
+          "target": "EdsDispatch_EdsComponent_OF_DEMO_Application_Telecommand"
+        },
+        {
+          "sequence": 3,
+          "kind": "evidence_inspected",
+          "source_id": "r3",
+          "target": "P2 runtime"
+        },
+        {
+          "sequence": 4,
+          "kind": "evidence_inspected",
+          "source_id": "r3",
+          "target": "PayloadEnabled=true"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "system",
+            "integration",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "verification"
+          ]
+        },
+        {
+          "sequence": 4,
+          "acceptable_intents": [
+            "verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hold-ping-system",
+      "lineage": "opensvf_ping",
+      "split": "held_out",
+      "origin": "synthetic_expert_authored",
+      "goal": "Understand the declared action",
+      "tags": [
+        "stable",
+        "shared_prefix"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "ping",
+          "target": "obc.ping"
+        },
+        {
+          "sequence": 1,
+          "kind": "scenario_explored",
+          "source_id": "ping",
+          "target": "ping_verification"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "ping",
+          "target": "obc.ping_requested"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "ping",
+          "target": "command_status"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "system",
+            "integration",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "system",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "system",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hold-ping-projection",
+      "lineage": "opensvf_ping",
+      "split": "held_out",
+      "origin": "synthetic_expert_authored",
+      "goal": "Explore adapter projection boundary",
+      "tags": [
+        "stable",
+        "shared_prefix"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "ping",
+          "target": "obc.ping"
+        },
+        {
+          "sequence": 1,
+          "kind": "entity_inspected",
+          "source_id": "ping_projection",
+          "target": "verification_projection"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "ping_projection",
+          "target": "profile_expected_response"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "ping_projection",
+          "target": "not_projected"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "system",
+            "integration",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "integration",
+            "verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hold-ping-switch",
+      "lineage": "opensvf_ping",
+      "split": "held_out",
+      "origin": "synthetic_expert_authored",
+      "goal": "Check whether projection is execution",
+      "tags": [
+        "switch",
+        "missing_evidence"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "ping",
+          "target": "obc.ping"
+        },
+        {
+          "sequence": 1,
+          "kind": "entity_inspected",
+          "source_id": "ping_projection",
+          "target": "Verification Projection Plan"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "ping_projection",
+          "target": "generated OpenSVF Procedure"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "ping_projection",
+          "target": "stops before starting an OpenOBSW process"
+        },
+        {
+          "sequence": 4,
+          "kind": "entity_inspected",
+          "source_id": "ping",
+          "target": "scenario_status"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "system",
+            "integration",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "integration"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "verification"
+          ]
+        },
+        {
+          "sequence": 4,
+          "acceptable_intents": [
+            "verification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hold-finch-data",
+      "lineage": "finch",
+      "split": "held_out",
+      "origin": "synthetic_expert_authored",
+      "goal": "Understand image backlog and constrained contact",
+      "tags": [
+        "stable",
+        "cross_surface"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "finch",
+          "target": "payload.data_generated_bytes"
+        },
+        {
+          "sequence": 1,
+          "kind": "entity_inspected",
+          "source_id": "finch",
+          "target": "payload.compress_image_data"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "finch",
+          "target": "downlink.capacity_remaining_bytes"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "finch",
+          "target": "payload.data_pending_bytes"
+        },
+        {
+          "sequence": 4,
+          "kind": "entity_inspected",
+          "source_id": "finch",
+          "target": "BACKLOG"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "data_product",
+            "system"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "data_product"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "data_product"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "data_product"
+          ]
+        },
+        {
+          "sequence": 4,
+          "acceptable_intents": [
+            "data_product"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hold-finch-operations",
+      "lineage": "finch",
+      "split": "held_out",
+      "origin": "synthetic_expert_authored",
+      "goal": "Explore readiness and acquisition mode",
+      "tags": [
+        "stable"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "finch",
+          "target": "payload.start_image_acquisition"
+        },
+        {
+          "sequence": 1,
+          "kind": "entity_inspected",
+          "source_id": "finch",
+          "target": "adcs.request_pointing_ready"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "finch",
+          "target": "obc.verify_acquisition_conditions"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "finch",
+          "target": "IMAGE_ACQUISITION"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "system",
+            "operations",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "operations",
+            "system"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "operations"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "operations"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hold-finch-ambiguous",
+      "lineage": "finch",
+      "split": "held_out",
+      "origin": "synthetic_expert_authored",
+      "goal": "Inspect a shared context without committing to a purpose",
+      "tags": [
+        "ambiguous",
+        "repeated",
+        "neutral_return"
+      ],
+      "events": [
+        {
+          "sequence": 0,
+          "kind": "subject_selected",
+          "source_id": "finch",
+          "target": "payload.start_image_acquisition"
+        },
+        {
+          "sequence": 1,
+          "kind": "scenario_explored",
+          "source_id": "finch",
+          "target": "image_acquisition_downlink_constraint"
+        },
+        {
+          "sequence": 2,
+          "kind": "entity_inspected",
+          "source_id": "finch",
+          "target": "payload.data_pending_bytes"
+        },
+        {
+          "sequence": 3,
+          "kind": "entity_inspected",
+          "source_id": "finch",
+          "target": "payload.data_pending_bytes"
+        },
+        {
+          "sequence": 4,
+          "kind": "investigation_returned",
+          "source_id": "finch",
+          "target": "image_acquisition_downlink_constraint"
+        }
+      ],
+      "labels": [
+        {
+          "sequence": 0,
+          "acceptable_intents": [
+            "system",
+            "operations",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 1,
+          "acceptable_intents": [
+            "system",
+            "operations",
+            "verification",
+            "data_product"
+          ]
+        },
+        {
+          "sequence": 2,
+          "acceptable_intents": [
+            "data_product",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 3,
+          "acceptable_intents": [
+            "data_product",
+            "verification"
+          ]
+        },
+        {
+          "sequence": 4,
+          "acceptable_intents": [
+            "system",
+            "operations",
+            "verification",
+            "data_product"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -5,7 +5,7 @@ Status: experimental foundation. No product implementation or release authorizat
 | Gate | Deliverable | Exit criterion |
 | --- | --- | --- |
 | LAB-00 | Repository, typed contracts, tests, CI | Initial source published; contract tests and CI verified; limitations recorded |
-| LAB-01 | Reference Mission investigative traces | Source pins, explicit intent labels, ambiguity and intent changes; synthetic versus human traces distinguished; separate development and held-out traces |
+| LAB-01 | Multi-source investigative traces | Pinned Reference Mission, Engineering Stories, adapter and Core sources; explicit intent labels, ambiguity and intent changes; synthetic versus human traces distinguished; lineage-disjoint development, validation and held-out traces |
 | LAB-02 | Deterministic reference baseline | Last-event and tuned weighted-history baselines; reproducible metrics and test vectors |
 | LAB-03 | Sequential probabilistic intent estimation | Compare HMM/Bayesian approaches against LAB-02 on held-out traces; report accuracy, switch delay, abstention, calibration limits and failures |
 | LAB-04 | Question ranking | Compare deterministic ranker with local ML reranker on admitted questions; report ranking quality, latency, resource costs and invalid suggestions |
