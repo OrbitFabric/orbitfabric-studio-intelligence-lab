@@ -16,6 +16,6 @@ The laboratory evaluates interchangeable deterministic and probabilistic strateg
 
 The [Architecture Lab Product North Star](https://github.com/OrbitFabric/OrbitFabric-Architecture-Lab/blob/main/roadmap/studio/000-studio-product-north-star.md) and [Issue #203](https://github.com/OrbitFabric/OrbitFabric-Architecture-Lab/issues/203) govern the strategic direction. This repository does not supersede them. Validated results may be proposed for separate REGIA-authorized integration into [Studio](https://github.com/OrbitFabric/orbitfabric-studio).
 
-LAB-00 initializes the experimental foundation; no algorithm has been selected or qualified. See [ROADMAP.md](ROADMAP.md) and [contract notes](docs/contracts.md) as the foundation is assembled.
+LAB-00 to LAB-03 establish the research foundation, synthetic corpus, deterministic baselines and an experimental HMM comparison. See [ROADMAP.md](ROADMAP.md), [contract notes](docs/contracts.md) and [experiments](experiments/README.md). No algorithm is qualified for Studio production use.
 
 License selection is pending maintainer decision; public visibility alone is not an open-source license grant.

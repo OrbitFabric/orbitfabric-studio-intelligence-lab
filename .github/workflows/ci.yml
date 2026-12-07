@@ -39,3 +39,18 @@ jobs:
         env:
           PYTHONPATH: src
         run: python -m orbitfabric_intelligence.probabilistic_benchmark --selection-only --output artifacts/lab03-selection.json
+      - name: Evaluate frozen LAB-03 models and render monitor
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m orbitfabric_intelligence.probabilistic_benchmark
+          python -m orbitfabric_intelligence.monitor --report artifacts/lab03-report.json --output artifacts/lab03-monitor.html
+      - name: Retain LAB-03 evidence
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab03-evidence-py312
+          path: |
+            artifacts/lab03-*
+            benchmarks/lab03-frozen.json
+          if-no-files-found: error

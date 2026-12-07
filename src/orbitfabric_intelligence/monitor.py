@@ -24,16 +24,16 @@ select,button{background:#303c4b;border:1px solid #536176;border-radius:6px;colo
 code{overflow-wrap:anywhere}ul{padding-left:20px}li{margin:5px 0}.nav{display:flex;gap:10px;align-items:center;margin-top:12px}.nav span{flex:1;text-align:center}.notice{border-left:3px solid var(--gold);padding-left:12px}
 </style></head>
 <body><main>
-<header><div class="muted">ORBITFABRIC / INTELLIGENCE LAB / LAB-02</div><h1>Intelligence Monitor</h1><p class="muted">Offline synthetic investigation replay. Relative scores, not calibrated probabilities. No live Studio integration.</p></header>
+<header><div class="muted">ORBITFABRIC / INTELLIGENCE LAB / __GATE__</div><h1>Intelligence Monitor</h1><p class="muted">Offline synthetic investigation replay. Relative scores or model posteriors, not calibrated human intent probabilities. No live Studio integration.</p></header>
 <section class="panel controls">
-<label>Algorithm<select id="algorithm"><option value="last_event">Last event</option><option value="weighted_history" selected>Weighted history</option></select></label>
-<label>Dataset<select id="split"><option value="development">Development</option><option value="validation">Validation</option></select></label>
+<label>Algorithm<select id="algorithm"><option value="last_event">Last event</option><option value="weighted_history" selected>Weighted history</option>__HMM_OPTION__</select></label>
+<label>Dataset<select id="split"><option value="development">Development</option><option value="validation">Validation</option>__HELD_OPTION__</select></label>
 <label>Investigation<select id="trace"></select></label>
 </section>
 <section class="panel"><div class="muted" id="position"></div><h2 id="target"></h2><p id="kind" class="muted"></p><label>Event replay<input type="range" id="step" min="0" value="0"></label><div class="nav"><button id="prev">Previous</button><span id="counter"></span><button id="next">Next</button></div></section>
-<div class="grid"><section class="panel"><h2>Estimated investigative intent</h2><div id="bars"></div></section>
+<div class="grid"><section class="panel"><h2>Estimated investigative intent</h2><p id="weight-kind" class="muted"></p><div id="bars"></div></section>
 <section class="panel"><h2>Model decision</h2><div id="prediction" class="decision"></div><p id="expected" class="muted"></p><h2>Context signals</h2><ul id="cues"></ul><p id="config" class="muted"></p></section></div>
-<section class="panel"><h2>Split metrics</h2><p id="metrics"></p><p class="notice muted">Labels are synthetic author judgments. Held-out is NOT RUN. The monitor exposes inference inputs and relative scores, not causal explanations.</p><div class="muted">Corpus SHA-256: <code id="digest"></code></div></section>
+<section class="panel"><h2>Split metrics</h2><p id="metrics"></p><p class="notice muted">Labels are synthetic author judgments. Held-out: __HELD_STATUS__. The monitor exposes model signals, not causal explanations.</p><div class="muted">Corpus SHA-256: <code id="digest"></code></div></section>
 </main><script id="report" type="application/json">__REPORT__</script>
 <script>
 "use strict";
@@ -68,7 +68,8 @@ function render(){
  set("expected","Acceptable synthetic labels: "+row.acceptable_intents.map(k=>names[k]).join(", "));
  $("cues").replaceChildren();
  for(const cue of row.cues.length?row.cues:["No informative lexical cue"]){const li=document.createElement("li");li.textContent=cue;$("cues").append(li)}
- set("config","Retention: "+a.config.retention+" | Margin: "+a.config.margin+" | "+report.feature_version);
+ set("weight-kind",row.weight_kind==="model_posterior"?"Model posterior (uncalibrated)":"Relative scores (not probabilities)");
+ set("config",(a.config.algorithm==="hmm"?"Persistence: "+a.config.persistence+" | Emission strength: "+a.config.emission_strength:"Retention: "+a.config.retention)+" | Margin: "+a.config.margin+" | "+report.feature_version);
  const m=split.metrics;
  set("metrics","Correct: "+m.correct+" | Incorrect: "+m.incorrect+" | Abstained: "+m.abstained+" | Coverage: "+pct(m.coverage)+" | Selective accuracy: "+pct(m.selective_accuracy));
  set("digest",report.corpus_sha256);
@@ -83,18 +84,26 @@ refreshTraces();
 
 
 def render_report(report):
-    if report.get("held_out") != "NOT RUN":
+    is_lab03 = report.get("protocol") == "LAB-03-v0.1" and report.get("held_out") == "RUN"
+    if not is_lab03 and report.get("held_out") != "NOT RUN":
         raise ValueError("LAB-02 monitor requires a development/validation report")
+    splits = ("development", "validation", "held_out") if is_lab03 else ("development", "validation")
+    if is_lab03 and set(report["algorithms"]) != {"last_event", "weighted_history", "hmm"}:
+        raise ValueError("Missing LAB-03 algorithms")
     for result in report["algorithms"].values():
-        if "held_out" in result:
+        if not is_lab03 and "held_out" in result:
             raise ValueError("Held-out content is not allowed")
-        for split in ("development", "validation"):
+        for split in splits:
             for trace in result[split]["traces"]:
                 for row in trace["rows"]:
                     if set(row["scores"]) != set(INTENTS):
                         raise ValueError("Unexpected intent score keys")
     payload = json.dumps(report, ensure_ascii=True, allow_nan=False).replace("<", "\\u003c")
-    return HTML.replace("__REPORT__", payload)
+    return (HTML.replace("__GATE__", "LAB-03" if is_lab03 else "LAB-02")
+            .replace("__HMM_OPTION__", '<option value="hmm">HMM</option>' if is_lab03 else "")
+            .replace("__HELD_OPTION__", '<option value="held_out">Held-out</option>' if is_lab03 else "")
+            .replace("__HELD_STATUS__", report["held_out"])
+            .replace("__REPORT__", payload))
 
 
 def main():
