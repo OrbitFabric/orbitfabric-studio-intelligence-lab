@@ -10,10 +10,10 @@ Updated 2026-12-07. Research lane governed by [Architecture Lab #203 activation]
 | LAB-03 | Research PASS; HMM NOT PROMOTED |
 | LAB-04 | Initial comparison PASS; MiniLM exploratory improvement; NOT PROMOTED |
 | LAB-05 | Research PASS; bounded Scope generation and ranking; neural advantage NOT DEMONSTRATED |
-| LAB-06 | IN PROGRESS, composed replay and integration dossier |
+| LAB-06 | Laboratory composition PASS; native product integration NOT AUTHORIZED |
 
-Latest experimental checkpoint: [LAB-05](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/tree/4f6186a883198ac83dc957d1a648c1ef6e807e07), [contract CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47807769362), [scope CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47807769185), [result summary](docs/lab05-results.md).
+Latest experimental checkpoint: [LAB-06](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/tree/363cd26f99acb03a99cfd2b1b42a938f398bd69d), [contract CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47808803937), [composition CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47808803867), [results](docs/lab06-results.md), [integration dossier](docs/studio-integration-dossier.md).
 
-Weighted History remains the experimental intent reference. MiniLM is an exploratory question-ranking candidate, not qualified for Studio. BM25 is the simpler Scope ranking reference; no neural advantage over BM25 demonstrated in LAB-05. No product integration authorized.
+Candidate composition: Weighted History, optional MiniLM question ranking with BM25 scoring-failure fallback, deterministic Scope generation/validation and BM25 Scope ordering. No model is production-qualified.
 
-Next: LAB-06 integration dossier and explicit REGIA decision. Reconcile contract adapters and exact Studio read-model admission, implicit/explicit intent and question abstention, proposal acceptance and Return, offline fallback, observability, independent evaluation and computational budget. No native UI qualification or real-user validation established. Update this status at gate transitions; detailed evidence stays in this repository.
+Next: REGIA review of the proposed first native slice after visual convergence acceptance. No automatic product GO. Native read-model and transport mapping, disabled/offline and timeout behavior, actual artifact authority, Return restoration, computational budget, independently authored user evaluation and model/license/dependency review remain pending. The offline cockpit is a replay viewer, not a live Studio interface. Detailed evidence stays in this repository.
