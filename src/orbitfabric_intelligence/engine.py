@@ -139,6 +139,17 @@ def evaluate(data: EngineInput, neural=None) -> EngineOutput:
 
 
 def validate_output(data, output):
+    _validate_input(data)
+    if tuple(k for k, _ in output.intent) != INTENTS or any(
+            not isfinite(v) or not 0 <= v <= 1 for _, v in output.intent):
+        raise ValueError("Invalid intent scores")
+    if abs(sum(v for _, v in output.intent) - 1) > 1e-9:
+        raise ValueError("Invalid intent normalization")
+    if output.estimated_intent is not None and output.estimated_intent not in INTENTS:
+        raise ValueError("Invalid estimated intent")
+    valid_sequences = {item.event.sequence for item in data.events if item.origin == "user"}
+    if any(seq not in valid_sequences for seq, _ in output.signals):
+        raise ValueError("Invalid signal provenance")
     if output.token != data.token or output.explicit_question != (data.request.question if data.request else None):
         raise ValueError("Stale or mismatched response")
     if not data.enabled and (output.question_order or output.scopes):

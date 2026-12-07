@@ -54,3 +54,7 @@ jobs:
             artifacts/lab03-*
             benchmarks/lab03-frozen.json
           if-no-files-found: error
+      - name: Reproduce LAB-06 deterministic replay
+        env:
+          PYTHONPATH: src
+        run: python -m orbitfabric_intelligence.integration_demo

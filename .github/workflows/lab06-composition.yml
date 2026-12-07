@@ -1,0 +1,35 @@
+name: LAB-06 integrated intelligence replay
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/orbitfabric_intelligence/engine.py'
+      - 'src/orbitfabric_intelligence/integration_demo.py'
+      - '.github/workflows/lab06-composition.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install optional local inference dependencies
+        run: python -m pip install -r experiments/requirements-lab04.txt
+      - name: Acquire pinned public model
+        env:
+          PYTHONPATH: src
+        run: python experiments/acquire_lab04_model.py artifacts/model
+      - name: Replay composed engine including local neural inference
+        env:
+          PYTHONPATH: src
+        run: python -m orbitfabric_intelligence.integration_demo --model-dir artifacts/model
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab06-composition-evidence
+          path: artifacts/lab06-*
+          if-no-files-found: error

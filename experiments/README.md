@@ -44,3 +44,13 @@ Optional neural comparison with the same local model already acquired for LAB-04
     PYTHONPATH=src python -m orbitfabric_intelligence.scope_benchmark --model-dir artifacts/model
 
 The report retains candidate identities, authority and coverage boundaries, readiness dispositions, relevance grades and per-case ranking. Competitive cases (more than one candidate) are reported separately from trivial single-candidate cases. See docs/scope-planning-protocol-v0.1.md. This is a synthetic laboratory read model, not native Studio or Core validation.
+
+## LAB-06: integrated experimental engine
+
+    PYTHONPATH=src python -m orbitfabric_intelligence.integration_demo
+
+Optional local neural backend using the previously acquired LAB-04 model:
+
+    PYTHONPATH=src python -m orbitfabric_intelligence.integration_demo --model-dir artifacts/model
+
+Open artifacts/lab06-cockpit.html. The viewer replays actual engine outputs from an authored sequence with explicit question choices, Return reset, disabled inference and injected scoring failure. It is not a live Studio interface and does not accept or execute a Scope. See docs/studio-integration-dossier.md for the proposed native slice and its gates.

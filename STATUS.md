@@ -10,7 +10,7 @@ Updated 2026-12-07. Research lane governed by [Architecture Lab #203 activation]
 | LAB-03 | Research PASS; HMM NOT PROMOTED |
 | LAB-04 | Initial comparison PASS; MiniLM exploratory improvement; NOT PROMOTED |
 | LAB-05 | Research PASS; bounded Scope generation and ranking; neural advantage NOT DEMONSTRATED |
-| LAB-06 | NOT STARTED |
+| LAB-06 | IN PROGRESS, composed replay and integration dossier |
 
 Latest experimental checkpoint: [LAB-05](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/tree/4f6186a883198ac83dc957d1a648c1ef6e807e07), [contract CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47807769362), [scope CI](https://github.com/OrbitFabric/orbitfabric-studio-intelligence-lab/actions/runs/47807769185), [result summary](docs/lab05-results.md).
 
