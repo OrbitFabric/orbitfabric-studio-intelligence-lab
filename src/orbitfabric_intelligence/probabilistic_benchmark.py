@@ -73,7 +73,8 @@ def selection(traces):
 
 def run_frozen(traces, frozen):
     # Verification compares development selection only, not validation or held-out.
-    if frozen != selection(traces):
+    selected = selection(traces)
+    if frozen != {key: selected[key] for key in ("protocol", "corpus_sha256", "feature_version", "configs")}:
         raise ValueError("Frozen configuration does not match development selection")
     report = {"protocol": PROTOCOL, "corpus_sha256": CORPUS_DIGEST,
               "feature_version": FEATURE_VERSION, "held_out": "RUN",

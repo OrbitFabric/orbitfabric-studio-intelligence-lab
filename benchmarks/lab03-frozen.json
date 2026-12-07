@@ -1,0 +1,23 @@
+{
+  "protocol": "LAB-03-v0.1",
+  "corpus_sha256": "bf75aa2750b45097793faa938a85d9bed71039c0f636de6660719a42c0cce45c",
+  "feature_version": "generic-lexical-v0.1",
+  "configs": {
+    "last_event": {
+      "algorithm": "last_event",
+      "retention": 0,
+      "margin": 0.05
+    },
+    "weighted_history": {
+      "algorithm": "weighted_history",
+      "retention": 0.25,
+      "margin": 0.05
+    },
+    "hmm": {
+      "algorithm": "hmm",
+      "persistence": 0.5,
+      "emission_strength": 0.4,
+      "margin": 0.05
+    }
+  }
+}
